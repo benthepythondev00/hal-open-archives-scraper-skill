@@ -1,0 +1,4 @@
+{
+  "query": "docType_s:THESE AND \"open access\"",
+  "maxResults": 2
+}

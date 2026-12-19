@@ -1,0 +1,34 @@
+# HAL Open Archives Scraper Agent Skill
+
+> Portable SKILL.md skill for searching HAL Open Science (CNRS French academic repository) through the HAL Open Archives Scraper Apify Actor and returning structured rows with HAL document IDs, citation labels and canonical HAL record URLs.
+
+## Install
+
+- Command: `npx skills add benthepythondev00/hal-open-archives-scraper-skill --skill hal-open-archives-scraper -y`
+- Skill file: https://raw.githubusercontent.com/benthepythondev00/hal-open-archives-scraper-skill/main/skills/hal-open-archives-scraper/SKILL.md
+- Live Actor: https://apify.com/benthepythondev/hal-open-archives-scraper
+- MCP endpoint: https://mcp.apify.com/?tools=benthepythondev/hal-open-archives-scraper
+
+## What it does
+
+- Inputs: `query` (HAL search expression or keywords passed as `q`; default `climate`, prefilled `climate`) and `maxResults` (1-1000, default 3 in the Actor)
+- Returns one JSON row per matching publication: `document_id`, `label`, `publication_url`, `source`, `scraped_at`
+- Supports HAL Solr fielded syntax in `query`, for example `docType_s:THESE AND "machine learning"`, `authFullName_t:"Antoine Petit"`, `structName_t:CNRS`; books need `docType_s:"OUV"`
+- An empty or omitted query returns HAL's unfiltered archive order; a whitespace-only query fails the run; a query with zero matches fails the run and pushes no row
+- Local filters in the bundled CLI: `--contains`, `--url-host`, `--document-id`
+- `publication_url` may sit on any HAL portal host (`theses.hal.science`, `cnrs.hal.science`, `inria.hal.science` and others) and ends with a version suffix while `document_id` is stable
+- HAL ID queries need the bare identifier: `halId_s:halshs-00910707` matches, `halId_s:halshs-00910707v1` does not
+- The Actor returns citation rows only; request title, authors, year, type and PDF link from `https://api.archives-ouvertes.fr/search/` with `fl` (see references)
+- Bundled CLI: `skills/hal-open-archives-scraper/scripts/query_hal_open_archives.py` (standard library only, dry run supported)
+- Pricing: $0.002 per returned result plus $0.00005 Actor Start on the Apify Free plan at 512 MB (lower on paid plans); cap each run with `maxTotalChargeUsd`
+
+## Reference
+
+- Actor inputs: https://raw.githubusercontent.com/benthepythondev00/hal-open-archives-scraper-skill/main/skills/hal-open-archives-scraper/references/actor-inputs.md
+- Output fields: https://raw.githubusercontent.com/benthepythondev00/hal-open-archives-scraper-skill/main/skills/hal-open-archives-scraper/references/output-fields.md
+- HAL API notes: https://raw.githubusercontent.com/benthepythondev00/hal-open-archives-scraper-skill/main/skills/hal-open-archives-scraper/references/hal-api.md
+- Repository: https://github.com/benthepythondev00/hal-open-archives-scraper-skill
+
+## Attribution
+
+Built by Ben (benthepythondev on Apify): https://apify.com/benthepythondev

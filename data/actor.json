@@ -1,0 +1,32 @@
+{
+  "actor": "benthepythondev/hal-open-archives-scraper",
+  "actor_id": "DUsn0zc8FGIAzIP59",
+  "name": "hal-open-archives-scraper",
+  "title": "HAL Open Science (CNRS) Scraper: Open Access Preprints & Theses",
+  "description": "Search HAL Open Science (CNRS / French Academic Repository) for Open Access Preprints & Theses and French academic papers. Returns HAL document IDs, citation labels and canonical HAL URLs. No login.",
+  "categories": [
+    "DEVELOPER_TOOLS",
+    "BUSINESS",
+    "AUTOMATION"
+  ],
+  "store_url": "https://apify.com/benthepythondev/hal-open-archives-scraper",
+  "markdown_url": "https://apify.com/benthepythondev/hal-open-archives-scraper.md",
+  "mcp_url": "https://mcp.apify.com/?tools=benthepythondev/hal-open-archives-scraper",
+  "pricing_events": [
+    {
+      "event": "apify-actor-start",
+      "price_usd": 5e-05,
+      "title": "Actor Start"
+    },
+    {
+      "event": "apify-default-dataset-item",
+      "price_usd": 0.002,
+      "title": "result"
+    }
+  ],
+  "stats": {
+    "total_runs": 142,
+    "total_users": 2
+  },
+  "generated_from": "https://api.apify.com/v2/acts/benthepythondev~hal-open-archives-scraper"
+}
